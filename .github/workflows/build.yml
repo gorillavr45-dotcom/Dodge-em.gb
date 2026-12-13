@@ -1,0 +1,19 @@
+name: Build Game Boy ROM
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download GBDK-2020
+        run: |
+          curl -L https://github.com -o gbdk.tar.gz
+          tar -xzf gbdk.tar.gz
+      - name: Compile ROM
+        run: ./gbdk/bin/lcc -Wa-l -Wl-m -Wl-j -o dodge_em.gb dodge_em_dmg_sound.c
+      - name: Upload ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: dodge_em_rom
+          path: dodge_em.gb
